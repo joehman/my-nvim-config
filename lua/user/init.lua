@@ -3,4 +3,4 @@ require("user.plugins")
 require("user.lsp")
 require("user.keymaps")
 
-vim.cmd.colorscheme("gruvbox")
+vim.cmd.colorscheme("catppuccin")
