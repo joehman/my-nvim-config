@@ -10,6 +10,26 @@ vim.keymap.set("n", "<leader>cc", function()
   end)
 end, { desc = "Compile" })
 
+-- Expand C macros for the current file or visual selection
+vim.api.nvim_create_user_command("ExpandMacro", function(opts)
+  local lines
+  if opts.range > 0 then
+    lines = vim.api.nvim_buf_get_lines(0, opts.line1 - 1, opts.line2, false)
+  else
+    lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
+  end
+
+  -- Run clang/gcc preprocessor (-E) without line markers (-P)
+  local result = vim.fn.systemlist({ "gcc", "-E", "-P", "-" }, lines)
+
+  -- Open output in a new scratch vertical split
+  vim.cmd("vnew")
+  vim.bo.buftype = "nofile"
+  vim.bo.bufhidden = "wipe"
+  vim.bo.filetype = "c"
+  vim.api.nvim_buf_set_lines(0, 0, -1, false, result)
+end, { range = true })
+
 map("n", "ä", ";"); -- ; is go to next f search
 map("n", "ö", ","); -- , is go to last f search
 
@@ -41,6 +61,8 @@ map("n", "<ESC>", ":noh<CR>", opts)
 
 -- open errors in a window
 map("n", "<C-p>", vim.diagnostic.open_float, opts)
+-- open 
+map("n", "K", vim.lsp.buf.hover, opts)
 
 -- bind f5 to run the program
 map("n", "<F5>", ":make run<CR>")
