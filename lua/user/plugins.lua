@@ -4,6 +4,7 @@ require("lazy").setup({
     { "hrsh7th/cmp-nvim-lsp" },
     { "L3MON4D3/LuaSnip" },
     { "morhetz/gruvbox" },
+    { "catppuccin/nvim", name="catpuccin", priority=1000 },
     { "hrsh7th/cmp-nvim-lsp-signature-help" },
 
     { "mason-org/mason.nvim", opts = {}},

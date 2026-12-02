@@ -75,9 +75,10 @@ map("n", "gh", ":Telescope diagnostics<CR>", opts)
 map("n", "gb", ":Telescope buffers<CR>", opts)
 
 -- for lsp
-map("n", "gd", vim.lsp.buf.declaration)
-map("n", "gi", vim.lsp.buf.implementation)
-map("n", "gr", vim.lsp.buf.references)
+map("n", "gd", vim.lsp.buf.declaration, opts)
+map("n", "gi", vim.lsp.buf.implementation, opts)
+map("n", "gr", vim.lsp.buf.references, opts)
+map("n", "<leader>i", vim.lsp.buf.hover, opts)
 map("n", "gs", require("telescope.builtin").lsp_dynamic_workspace_symbols , opts); -- find symbol
 
 -- rename symbol
